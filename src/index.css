@@ -1,0 +1,86 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: #060d18;
+    color: #f0f7ff;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, select, input, textarea {
+    outline-color: #38bdf8;
+  }
+
+  /* Subtle glacial blue dark scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #060d18;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1b2f4a;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2a466b;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes winter-snow-fall {
+  0% {
+    transform: translate3d(0, -32px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--snow-opacity, 0.72);
+  }
+  50% {
+    transform: translate3d(var(--snow-sway, 16px), 52vh, 0) rotate(calc(var(--snow-spin, 140deg) * 0.5));
+  }
+  88% {
+    opacity: var(--snow-opacity, 0.72);
+  }
+  100% {
+    transform: translate3d(var(--snow-drift, 28px), 104vh, 0) rotate(var(--snow-spin, 140deg));
+    opacity: 0;
+  }
+}
+
+.snowflake-particle {
+  animation-name: winter-snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake-particle {
+    display: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

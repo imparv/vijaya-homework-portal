@@ -1,0 +1,6 @@
+{
+  "name": "Vijay School Portal",
+  "description": "Official dark-theme homework download portal, daily diary, school timetable, admin publishing console, and AI subject doubt solver for Vijay School students.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
